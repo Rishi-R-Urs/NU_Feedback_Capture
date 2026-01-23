@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Northeastern University Social Media Feedback Capture</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+  <div class="appShell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <!-- ✅ FIXED LOGO PATH (matches your exact filename in frontend/static) -->
+        <img
+          class="brandLogo"
+          src="{{ url_for('static', filename='NEU_Branding.jpg.webp') }}"
+          alt="Northeastern Huskies"
+        />
+      </div>
+
+      <nav class="nav">
+        <button class="navBtn navBtnActive" id="btnUpload" type="button">
+          <span class="navDot">↑</span>
+          <span>Upload</span>
+        </button>
+        <button class="navBtn" id="btnTable" type="button">
+          <span class="navDot">≡</span>
+          <span>Table</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbarTitle">Northeastern University Social Media Feedback Capture</div>
+        <div class="statusPill">
+          <span class="statusLight"></span>
+          <span>Ready</span>
+        </div>
+      </header>
+
+      <!-- Upload View -->
+      <section id="viewUpload" class="view viewActive">
+        <h1 class="pageTitle">Upload Screenshot/Photo</h1>
+
+        <div class="card formCard">
+          <form id="uploadForm" class="formGrid">
+            <div class="field">
+              <label for="service">Service <span class="req">*</span></label>
+              <select id="service" name="service" required>
+                <option value="" selected disabled>Select…</option>
+                <option>Residential Dining</option>
+                <option>Retail Dining- Chartwells Managed</option>
+                <option>Retail Dining- Not Managed by Chartwells</option>
+                <option>Bookstore</option>
+                <option>Laundry</option>
+                <option>Mail</option>
+                <option>Parking</option>
+                <option>Repographics</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="source">Source <span class="req">*</span></label>
+              <select id="source" name="source" required>
+                <option value="" selected disabled>Select…</option>
+                <option>Sidechat</option>
+                <option>Reddit</option>
+                <option>Yik Yak</option>
+                <option>Instagram</option>
+                <option>Google Reviews</option>
+                <option>Discord</option>
+                <option>X</option>
+                <option>TikTok</option>
+                <option>Facebook</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field fileField">
+              <label>Screenshot/Photo <span class="req">*</span></label>
+
+              <!-- ✅ Custom file picker = ONLY ONE "No file selected" (no right-side duplicate) -->
+              <label class="filePicker">
+                <input id="file" name="file" type="file" accept=".png,.jpg,.jpeg,.webp" required />
+                <span class="fileBtn">Choose File</span>
+                <span id="fileName" class="fileName">No file selected</span>
+                <span class="fileHint">PNG / JPG / WEBP</span>
+              </label>
+            </div>
+
+            <!-- Manual Override -->
+            <details class="manual">
+              <summary>Manual Override</summary>
+
+              <div class="manualGrid">
+                <div class="field">
+                  <label for="user">User</label>
+                  <input id="user" name="user" type="text" placeholder="(optional)" />
+                </div>
+
+                <div class="field">
+                  <label for="title">Title</label>
+                  <input id="title" name="title" type="text" placeholder="(optional)" />
+                </div>
+
+                <div class="field">
+                  <label for="rating">Rating (1–5)</label>
+                  <input id="rating" name="rating" type="text" inputmode="numeric" placeholder="(optional)" />
+                </div>
+
+                <div class="field manualComment">
+                  <label for="comment">Comment</label>
+                  <textarea id="comment" name="comment" rows="4" placeholder="(optional)"></textarea>
+                </div>
+              </div>
+            </details>
+
+            <div class="actionsRow">
+              <button id="btnSubmit" class="primaryBtn" type="submit">Upload &amp; Save</button>
+              <div id="savedBadge" class="savedBadge" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Table View (KEEPING TABLE BEHAVIOR / UI) -->
+      <section id="viewTable" class="view">
+        <div class="tableHeaderRow">
+          <h1 class="pageTitle">All Captured Feedback</h1>
+
+          <div class="tableControls">
+            <button id="btnRefresh" class="ghostBtn" type="button">Refresh</button>
+            <input id="search" class="search" type="search" placeholder="Search…" />
+          </div>
+        </div>
+
+        <!-- ✅ Scroll lives INSIDE this container (no awful page scrolling) -->
+        <div class="card tableCard">
+          <div class="tableScroll">
+            <table class="dataTable" id="dataTable">
+              <thead>
+                <tr>
+                  <th>Date (UTC)</th>
+                  <th>Service</th>
+                  <th>Source</th>
+                  <th>User</th>
+                  <th>Title</th>
+                  <th>Rating</th>
+                  <th>Sentiment</th>
+                  <th>CSAT</th>
+                  <th>Comment</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

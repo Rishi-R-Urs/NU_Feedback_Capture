@@ -1,0 +1,384 @@
+/* ---------- Base ---------- */
+:root{
+    --bg0:#07070a;
+    --bg1:#0b0b12;
+    --card:rgba(18,18,22,.78);
+    --stroke:rgba(255,255,255,.10);
+    --stroke2:rgba(255,255,255,.06);
+  
+    --text:#f3f3f5;
+    --muted:rgba(243,243,245,.70);
+  
+    --nuRed:#d41f2b;
+    --nuRed2:#ff3a45;
+  
+    --r:18px;
+  }
+  
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1200px 700px at 25% 5%, rgba(212,31,43,.35), transparent 65%),
+      radial-gradient(900px 700px at 70% 30%, rgba(212,31,43,.18), transparent 60%),
+      linear-gradient(180deg, var(--bg0), var(--bg1));
+    overflow:hidden; /* ✅ no page scroll */
+  }
+  
+  .appShell{
+    height:100%;
+    display:grid;
+    grid-template-columns: 270px 1fr;
+    gap:24px;
+    padding:22px;
+  }
+  
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    border-radius:22px;
+    background:rgba(10,10,14,.72);
+    border:1px solid var(--stroke2);
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    overflow:hidden;
+  }
+  
+  .brand{
+    height:130px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:20px;
+    background:transparent; /* ✅ removes that boxed/bordered look */
+  }
+  
+  .brandLogo{
+    height:96px;
+    width:auto;
+    display:block;
+    object-fit:contain;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,.55));
+  }
+  
+  .nav{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  
+  .navBtn{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 14px;
+    border-radius:18px;
+    border:1px solid var(--stroke2);
+    background:rgba(255,255,255,.02);
+    color:var(--text);
+    cursor:pointer;
+    font-weight:650;
+  }
+  
+  .navBtn:hover{ border-color: rgba(255,255,255,.14); }
+  
+  .navBtnActive{
+    background: linear-gradient(135deg, rgba(212,31,43,.30), rgba(255,255,255,.02));
+    border-color: rgba(212,31,43,.50);
+  }
+  
+  .navDot{
+    width:34px;
+    height:34px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:rgba(0,0,0,.28);
+    border:1px solid rgba(255,255,255,.10);
+  }
+  
+  /* ---------- Main / Topbar ---------- */
+  .main{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    overflow:hidden;
+  }
+  
+  .topbar{
+    height:64px;
+    border-radius:22px;
+    background:rgba(12,12,16,.74);
+    border:1px solid var(--stroke2);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 18px 0 20px;
+    flex:0 0 auto;
+  }
+  
+  .topbarTitle{
+    font-weight:800;
+    font-size:18px;
+    letter-spacing:.2px;
+  }
+  
+  .statusPill{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 14px;
+    border-radius:999px;
+    background:rgba(0,0,0,.30);
+    border:1px solid rgba(255,255,255,.10);
+    font-weight:700;
+  }
+  
+  .statusLight{
+    width:10px; height:10px;
+    border-radius:999px;
+    background:var(--nuRed);
+    box-shadow: 0 0 0 5px rgba(212,31,43,.18);
+  }
+  
+  /* ---------- Views ---------- */
+  .view{
+    display:none;
+    overflow:hidden;
+  }
+  .viewActive{
+    display:block;
+    height:100%;
+  }
+  
+  .pageTitle{
+    margin:6px 0 14px 0;
+    font-size:44px;
+    line-height:1.08;
+    font-weight:900;
+    letter-spacing:-.7px;
+  }
+  
+  .card{
+    background:var(--card);
+    border:1px solid var(--stroke2);
+    border-radius:22px;
+    box-shadow: 0 18px 60px rgba(0,0,0,.45);
+  }
+  
+  /* ---------- Upload (SPACED / CLEAN) ---------- */
+  .formCard{
+    padding:22px;
+    max-width: 980px;     /* ✅ stops ultra-long bars */
+  }
+  
+  .formGrid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:18px;             /* ✅ spacing */
+  }
+  
+  .field label{
+    display:block;
+    margin:0 0 8px 2px;
+    font-size:18px;
+    font-weight:800;
+  }
+  
+  .req{ color: var(--nuRed2); }
+  
+  select, input[type="text"], textarea{
+    width:100%;
+    background:rgba(0,0,0,.26);
+    border:1px solid rgba(255,255,255,.10);
+    color:var(--text);
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:16px;
+    outline:none;
+  }
+  
+  textarea{ resize:vertical; min-height:120px; }
+  
+  select:focus, input:focus, textarea:focus{
+    border-color: rgba(212,31,43,.55);
+    box-shadow: 0 0 0 4px rgba(212,31,43,.12);
+  }
+  
+  /* Custom file picker */
+  .filePicker{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    border-radius:16px;
+    background:rgba(0,0,0,.20);
+    border:1px solid rgba(255,255,255,.10);
+    position:relative;
+  }
+  
+  .filePicker input[type="file"]{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    cursor:pointer;
+  }
+  
+  .fileBtn{
+    flex:0 0 auto;
+    padding:10px 14px;
+    border-radius:14px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.10);
+    font-weight:800;
+  }
+  
+  .fileName{
+    font-weight:700;
+    color:var(--muted);
+  }
+  
+  .fileHint{
+    margin-left:auto;
+    color:rgba(243,243,245,.55);
+    font-weight:800;
+    letter-spacing:.5px;
+  }
+  
+  /* Manual Override */
+  .manual{
+    border:1px dashed rgba(255,255,255,.10);
+    border-radius:18px;
+    padding:14px;
+    background:rgba(0,0,0,.16);
+  }
+  
+  .manual summary{
+    cursor:pointer;
+    font-weight:900;
+    font-size:18px;
+    list-style:none;
+  }
+  
+  .manual summary::-webkit-details-marker{ display:none; }
+  
+  .manualGrid{
+    margin-top:14px;
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap:14px;
+  }
+  
+  .manualComment{
+    grid-column: 1 / -1;
+  }
+  
+  /* Actions */
+  .actionsRow{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-top:6px;
+  }
+  
+  .primaryBtn{
+    padding:12px 18px;
+    border-radius:999px;
+    border:1px solid rgba(212,31,43,.55);
+    background: linear-gradient(135deg, var(--nuRed), rgba(255,255,255,.06));
+    color:var(--text);
+    font-weight:900;
+    cursor:pointer;
+  }
+  
+  .primaryBtn:hover{
+    filter:brightness(1.04);
+  }
+  
+  .savedBadge{
+    font-weight:900;
+    color:rgba(243,243,245,.75);
+  }
+  
+  /* ---------- Table (KEEP IT SIMPLE / INTERNAL SCROLL) ---------- */
+  .tableHeaderRow{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:14px;
+    margin-bottom: 10px;
+  }
+  
+  .tableControls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  
+  .ghostBtn{
+    padding:10px 14px;
+    border-radius:999px;
+    background:rgba(0,0,0,.22);
+    border:1px solid rgba(255,255,255,.10);
+    color:var(--text);
+    font-weight:850;
+    cursor:pointer;
+  }
+  
+  .search{
+    width:280px;
+    padding:10px 14px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.10);
+    background:rgba(0,0,0,.22);
+    color:var(--text);
+    outline:none;
+  }
+  
+  .tableCard{
+    height: calc(100vh - 64px - 44px - 80px); /* topbar + titles + padding */
+    padding:0;
+    overflow:hidden;
+  }
+  
+  .tableScroll{
+    height:100%;
+    overflow:auto; /* ✅ scroll INSIDE table card */
+  }
+  
+  .dataTable{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    min-width: 1100px;
+  }
+  
+  .dataTable thead th{
+    position:sticky;
+    top:0;
+    background:rgba(10,10,14,.92);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    padding:14px 12px;
+    text-align:left;
+    font-size:14px;
+    letter-spacing:.2px;
+  }
+  
+  .dataTable tbody td{
+    border-bottom:1px solid rgba(255,255,255,.06);
+    padding:14px 12px;
+    vertical-align:top;
+    font-size:13px; /* ✅ readable, not huge */
+    color:rgba(243,243,245,.88);
+  }
+  
+  .dataTable tbody tr:hover td{
+    background:rgba(255,255,255,.03);
+  }
+       
