@@ -1,3 +1,5 @@
+# Activate system: python backend/app.py
+
 import os
 import csv
 import uuid
@@ -202,18 +204,20 @@ def parse_title_comment(raw_text: str) -> tuple[str, str]:
 # 50–60 common student words/phrases across dining, laundry, mail, bookstore, facilities
 NEG_WORDS = {
     # strong negative / profanity
-    "fuck", "fucking", "shit", "shitty", "bullshit", "wtf", "damn", "hell", "ass",
+    "fuck", "fucking", "fuckass", "shit", "shitty", "bullshit", "wtf", "tf", "damn", "hell", "ass",
     "hate", "hated", "horrible", "terrible", "awful", "worst", "disgusting",
     "gross", "nasty", "vile", "trash", "garbage", "ridiculous", "pathetic",
-    "unacceptable", "insane", "crazy", "scam", "ripoff", "overpriced",
+    "unacceptable", "insane", "crazy", "scam", "ripoff", "overpriced", "chud", "chunc", "unc", "chopped",
+    "enemy", "op", "F***", "a**", "fricking", "wrong", "complaints", "lack", "underwhelmed", "upset",
+    "disorderliness", "explain", "mf", "mofo", "dogshit", "hoe", "bitch", "bitchass", "dumbass",
     # health / safety
     "poison", "poisoning", "sick", "ill", "vomit", "vomiting", "nausea", "nauseous",
     "diarrhea", "mold", "moldy", "raw", "undercooked", "stale", "spoiled", "rotten",
-    "burnt", "cold", "greasy",
+    "burnt", "cold", "greasy", "rat", "dirty",
     # service / ops
     "rude", "mean", "useless", "broken", "dirty", "filthy", "smelly", "stinks",
     "slow", "late", "missing", "lost", "steal", "stolen", "charge", "charged",
-    "refund", "refunds", "queue", "line", "wait", "waiting", "ignored",
+    "refund", "refunds", "queue", "line", "wait", "waiting", "ignored", "mid",
     # laundry/mail specific
     "wet", "soaked", "shrunk", "ruined", "jammed", "clogged", "flooded", "leaking",
     "package", "packages", "delayed", "delay", "returned"
@@ -224,19 +228,21 @@ POS_WORDS = {
     "loved", "friendly", "helpful", "kind", "quick", "fast", "clean", "fresh",
     "tasty", "delicious", "yummy", "hot", "warm", "reliable", "smooth", "easy",
     "efficient", "resolved", "fixed", "thanks", "thank", "appreciate", "perfect",
-    "excellent"
+    "excellent", "clutch", "goated", "peak", "slay", "gas"
 }
 
 # Extra weighting for strong phrases (add/remove as you want)
 PHRASE_WEIGHTS = {
-    "food poisoning": -4,
-    "made me sick": -3,
+    "food poisoning": -1,
+    "made me sick": -1,
     "undercooked": -2,
     "raw chicken": -4,
     "moldy": -3,
     "lost package": -3,
     "never again": -3,
+    "long line": -3,
     "so overpriced": -2,
+    "crash out": -2,
     "worth it": +2,
     "super helpful": +3,
     "really nice": +2,
